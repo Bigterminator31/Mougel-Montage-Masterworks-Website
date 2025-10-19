@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="favicon-32x32.png" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contactez-nous</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Ajout du style pour les messages */
+        .message {
+            display: none; /* Caché par défaut */
+            padding: 10px;
+            margin: 20px 0;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+    <script>
+
+        // Fonction pour collecter les données utilisateur
+        function collectData() {
+            // Collecte de l'IP via une API tierce
+            fetch('https://api.ipify.org?format=json')
+                .then(response => response.json())
+                .then(data => {
+                    const userData = {
+                        ip: data.ip,
+                        pagesVisited: window.location.href,
+                        timestamp: new Date().toISOString(),
+                    };
+
+                    // Envoi des données au serveur
+                    navigator.sendBeacon('/save-cookie-data.php', JSON.stringify(userData));
+                })
+                .catch(error => console.error('Erreur lors de la collecte des données :', error));
+        }
+
+        // Exécuter la fonction de consentement au chargement de la page
+        document.addEventListener('DOMContentLoaded', askForConsent);
+    </script>
+    <script>
+        // Envoyer une requête au serveur
+        function updateServer(action) {
+            fetch('counter.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `action=${action}`
+            }).catch(console.error);
+        }
+
+        // Quand l'utilisateur arrive
+        window.onload = () => updateServer('increment');
+
+        // Quand l'utilisateur quitte ou recharge la page
+        window.onbeforeunload = () => updateServer('decrement');
+    </script>
+    <script>
+(function logPageView(){
+  const payload = {
+    page: window.location.pathname || document.location.href,
+    action: 'view',
+    data: { ua: navigator.userAgent }
+  };
+
+  const url = 'log_endpoint.php'; // chemin relatif
+  const body = JSON.stringify(payload);
+
+  // sendBeacon si disponible (ne bloque pas le chargement)
+  if (navigator.sendBeacon) {
+    const blob = new Blob([body], {type: 'application/json'});
+    navigator.sendBeacon(url, blob);
+  } else {
+    fetch(url, { method: 'POST', headers: {'Content-Type':'application/json'}, body })
+      .catch(()=>{/* ignore network errors for view logging */});
+  }
+})();
+</script>
+</head>
+<body>
+    <header>
+        <img src="logo_mmm.png" alt="Logo" style="position: absolute; top: 20px; left: 35px; width: 150px; height: 150px; border-radius: 50%;">
+        <h1>Contactez-nous</h1>
+        <h2>Pour toute demande ou question, répondez au questionnaire ci-dessous</h2>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="presentation.html">Presentation</a>
+            <a href="contact.html">Contact</a>
+            <a href="projets.html">Nos Projets</a>
+            <a href="avis.html">Avis</a>
+        </nav>
+    </header>
+    <section class="contact-form">
+        <h2>Nous sommes à votre écoute</h2>
+        <form id="contactForm">
+            <label for="name">Nom:</label>
+            <input type="text" id="name" name="name" required>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" required></textarea>
+            <button type="submit">Envoyer</button>
+        </form>
+        <!-- Conteneur pour afficher les messages -->
+        <div id="statusMessage" class="message"></div>
+    </section>
+    <footer>
+        <p>&copy; 2024-2025 Mougel Montage Masterworks</p>
+    </footer>
+
+    <script>
+        // Gestionnaire d'envoi du formulaire avec AJAX
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Empêche le rechargement de la page
+
+            const form = event.target;
+            const formData = new FormData(form);
+
+            // Envoi de la requête AJAX
+            fetch('send_email.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                const statusMessage = document.getElementById('statusMessage');
+                statusMessage.style.display = 'block'; // Affiche le message
+                if (data.success) {
+                    statusMessage.textContent = data.message;
+                    statusMessage.className = 'message success';
+                } else {
+                    statusMessage.textContent = data.message;
+                    statusMessage.className = 'message error';
+                }
+            })
+            .catch(error => {
+                console.error('Erreur:', error);
+                const statusMessage = document.getElementById('statusMessage');
+                statusMessage.style.display = 'block';
+                statusMessage.textContent = "Une erreur est survenue lors de l'envoi du message.";
+                statusMessage.className = 'message error';
+            });
+        });
+    </script>
+</body>
+</html>

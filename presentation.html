@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="favicon-32x32.png" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Présentation - Mougel Montage Masterworks</title>
+    <link rel="stylesheet" href="style.css">
+   <script>
+(function logPageView(){
+  const payload = {
+    page: window.location.pathname || document.location.href,
+    action: 'view',
+    data: { ua: navigator.userAgent }
+  };
+
+  const url = 'log_endpoint.php'; // chemin relatif
+  const body = JSON.stringify(payload);
+
+  // sendBeacon si disponible (ne bloque pas le chargement)
+  if (navigator.sendBeacon) {
+    const blob = new Blob([body], {type: 'application/json'});
+    navigator.sendBeacon(url, blob);
+  } else {
+    fetch(url, { method: 'POST', headers: {'Content-Type':'application/json'}, body })
+      .catch(()=>{/* ignore network errors for view logging */});
+  }
+})();
+</script>
+</head>
+<body>
+    <header>
+        <img src="logo_mmm.png" alt="Logo" style="position: absolute; top: 20px; left: 35px; width: 150px; height: 150px; border-radius: 50%;">
+        <h1>Présentation de Mougel Montage Masterworks</h1>
+        <h2>Votre partenaire pour des réalisations photo, vidéo & audio de qualité</h2>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="presentation.html">Présentation</a>
+            <a href="contact.html">Contact</a>
+            <a href="projets.html">Nos Projets</a>
+            <a href="avis.html">Avis</a>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <h2>Notre Histoire</h2>
+            <p>
+                Fondée en 2024, Mougel Montage Masterworks est une entreprise spécialisée dans la création photo & vidéo. 
+                Nous mettons à votre service notre passion, notre expertise technique et artistique pour donner vie à vos idées.
+                Chaque projet est une aventure que nous façonnons avec vous, de la conception à la réalisation finale.
+            </p>
+        </section>
+
+        <section class="gallery">
+            <h2>Nos Services</h2>
+            <ul>
+                <li>Réalisation de vidéos et photos professionnelles</li>
+                <li>Montage vidéo et photo de haute qualité</li>
+                <li>Création de courts-métrages et publicités dynamiques</li>
+                <li>Vidéos événementielles (mariages, concerts, entreprises...)</li>
+                <li>Contenus optimisés pour les réseaux sociaux</li>
+            </ul>
+        </section>
+
+        <section class="gallery">
+            <h2>Notre Matériel</h2>
+            <p>
+                Pour garantir un rendu professionnel, nous disposons de :<br>
+                - Canon EOS 77D avec objectifs variés<br>
+                - Stabilisateur Ronin<br>
+                - Micros-cravates, micro perche et hot-shoe<br>
+                - Ring light et éclairage parapluie<br>
+                - Fond vert, trépieds, carte son<br>
+                - Logiciels professionnels de montage & retouche
+            </p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024-2025 Mougel Montage Masterworks</p>
+    </footer>
+</body>
+</html>

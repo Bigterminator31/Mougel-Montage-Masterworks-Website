@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="favicon-32x32.png" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mougel Montage Masterworks</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+(function logPageView(){
+  const payload = {
+    page: window.location.pathname || document.location.href,
+    action: 'view',
+    data: { ua: navigator.userAgent }
+  };
+
+  const url = 'log_endpoint.php'; // chemin relatif
+  const body = JSON.stringify(payload);
+
+  // sendBeacon si disponible (ne bloque pas le chargement)
+  if (navigator.sendBeacon) {
+    const blob = new Blob([body], {type: 'application/json'});
+    navigator.sendBeacon(url, blob);
+  } else {
+    fetch(url, { method: 'POST', headers: {'Content-Type':'application/json'}, body })
+      .catch(()=>{/* ignore network errors for view logging */});
+  }
+})();
+</script>
+</head>
+<body>
+    <header>
+        <img src="logo_mmm.png" alt="Logo" style="position: absolute; top: 20px; left: 35px; width: 150px; height: 150px; border-radius: 50%;">
+        <h1>Bienvenue chez Mougel Montage Masterworks</h1>
+        <h2>L'art du montage parfait</h2>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="presentation.html">Présentation</a>
+            <a href="contact.html">Contact</a>
+            <a href="projets.html">Nos Projets</a>
+            <a href="avis.html">Avis</a>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <h2>Montage et Réalisation Vidéo de Qualité</h2>
+            <p>Nous transformons vos idées en œuvres visuelles impressionnantes.</p>
+        </section>
+        <section class="gallery">
+            <h2>Photos de Réalisations</h2>
+            <div class="image-container">
+                <img src="Real1.jpg" alt="Tournage Boule d'Énergie 2024-2025">
+                <img src="Real2.jpg" alt="Tournage Boule d'Énergie 2023-2024">
+                <img src="Real3.JPG" alt="Tournage Boule d'Énergie 2024-2025">
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024-2025 Mougel Montage Masterworks</p>
+        <script>
+            // Mettre à jour le compteur d'utilisateurs actifs dans le footer
+            fetchUserCount();
+        </script>
+    </footer>
+</body>
+</html>

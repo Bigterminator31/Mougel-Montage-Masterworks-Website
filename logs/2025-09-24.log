@@ -1,0 +1,13 @@
+2025-09-24 22:37:41 | cli | setup_script | test | {"info":"setup completed"}
+2025-09-24 22:48:56 | cli | test | manual | {"info":"ok"}
+2025-09-24 22:50:17 | cli | test | manual | {"info":"ok"}
+2025-09-24 22:50:23 | 192.168.1.254 | /index.html | view | {"ua":"Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0"}
+2025-09-24 22:50:24 | 192.168.1.254 | /presentation.html | view | {"ua":"Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0"}
+2025-09-24 22:50:24 | 192.168.1.254 | /index.html | view | {"ua":"Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0"}
+2025-09-24 22:50:43 | 192.168.1.254 | /projets.html | view | {"ua":"Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0"}
+2025-09-24 22:50:52 | 192.168.1.254 | /avis.html | view | {"ua":"Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0"}
+2025-09-24 22:51:12 | 192.168.1.254 | /save_review.php | submit_review | {"name":"M.X","text":"Superbe"}
+2025-09-24 22:51:12 | 192.168.1.254 | /avis.html | submit_review_client | {"name":"M.X"}
+2025-09-24 22:51:13 | 192.168.1.254 | /avis.html | view | {"ua":"Mozilla/5.0 (X11; Linux x86_64; rv:143.0) Gecko/20100101 Firefox/143.0"}
+2025-09-24 22:51:52 | 80.215.64.207 | / | view | {"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/387.1.809473243 Mobile/15E148 Safari/604.1"}
+2025-09-24 22:52:10 | 80.215.64.207 | /avis.html | view | {"ua":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/387.1.809473243 Mobile/15E148 Safari/604.1"}

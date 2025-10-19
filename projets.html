@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="favicon-32x32.png" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Projets</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+(function logPageView(){
+  const payload = {
+    page: window.location.pathname || document.location.href,
+    action: 'view',
+    data: { ua: navigator.userAgent }
+  };
+
+  const url = 'log_endpoint.php'; // chemin relatif
+  const body = JSON.stringify(payload);
+
+  // sendBeacon si disponible (ne bloque pas le chargement)
+  if (navigator.sendBeacon) {
+    const blob = new Blob([body], {type: 'application/json'});
+    navigator.sendBeacon(url, blob);
+  } else {
+    fetch(url, { method: 'POST', headers: {'Content-Type':'application/json'}, body })
+      .catch(()=>{/* ignore network errors for view logging */});
+  }
+})();
+</script>
+</head>
+<body>
+    <header>
+        <img src="logo_mmm.png" alt="Logo" style="position: absolute; top: 20px; left: 35px; width: 150px; height: 150px; border-radius: 50%;">
+        <h1>Nos Réalisations</h1>
+        <h2>Voici Quelques Exemples De Nos Réalisations</h2>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="presentation.html">Presentation</a>
+            <a href="contact.html">Contact</a>
+            <a href="projets.html">Nos Projets</a>
+            <a href="avis.html">Avis</a>
+        </nav>
+    </header>
+    <section class="projects">
+        <h2>Découvrez nos travaux</h2>
+        <div class="image-container">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/s8bfY7tDmc4?si=Z4OCbhrx8McJfJWD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/UgmuEUd6jO0?si=bV0aFMAnlReB1uTx" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; 2024-2025 Mougel Montage Masterworks</p>
+    </footer>
+</body>
+</html>
